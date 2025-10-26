@@ -1,0 +1,4 @@
+project_id = "cupgwbjmnzftuifugghj"
+
+[functions.classify-ticket]
+verify_jwt = false
