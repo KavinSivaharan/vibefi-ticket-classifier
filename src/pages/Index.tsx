@@ -66,76 +66,67 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #D946C9 0%, #7C3AED 100%)' }}>
-      {/* Animated Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      {/* Vibrant Background Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(168,85,247,0.25),transparent_50%),radial-gradient(circle_at_70%_60%,rgba(236,72,153,0.2),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
       
       {/* Header */}
-      <header className="backdrop-blur-md bg-white/5 sticky top-0 z-50 border-b border-white/10 transition-all duration-300">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <h1 className="text-2xl font-bold text-white">VibeFI AI</h1>
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-slate-900/80 border-b border-purple-500/20 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <h1 className="text-xl sm:text-2xl font-semibold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">VibeFI AI</h1>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 py-12 relative z-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 relative z-10">
         {/* Hero Section */}
-        <div className="text-center mb-16 space-y-6 animate-fade-in-up">
-          <div className="inline-block">
-            <Sparkles className="h-8 w-8 text-white/80 mx-auto mb-4 animate-float" />
+        <div className="text-center mb-12 sm:mb-16 space-y-4 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/20 border border-purple-400/30 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 text-purple-300" />
+            <span className="text-sm font-medium text-purple-200">AI-Powered Classification</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight">
-            Banking Support <span className="gradient-text bg-clip-text">Tickets</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight px-4">
+            Banking Support <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Ticket Classifier</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 font-medium max-w-2xl mx-auto leading-relaxed">
-            AI-powered classification and action plans for your support tickets
+          <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed px-4">
+            Intelligent ticket analysis with AI-generated action plans and recommendations
           </p>
-          <div className="flex items-center justify-center gap-2 text-white/70">
-            <div className="h-1 w-1 rounded-full bg-white/70 animate-pulse"></div>
-            <span className="text-sm font-medium">Powered by Gemini 2.5 Flash</span>
-            <div className="h-1 w-1 rounded-full bg-white/70 animate-pulse"></div>
-          </div>
+          <p className="text-sm text-gray-400 flex items-center justify-center gap-2">
+            <span>Powered by Gemini 2.5 Flash</span>
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left Column - Form */}
-          <div className="space-y-6 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white/10 backdrop-blur-sm">
-                  <Sparkles className="h-6 w-6 text-white animate-pulse" />
-                </div>
-                <h2 className="text-2xl font-bold text-white">Submit Support Ticket</h2>
-              </div>
-              <p className="text-white/80 text-lg leading-relaxed">
-                Enter ticket details to receive an AI-powered classification and action plan
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-semibold text-white">Submit Ticket</h2>
+              <p className="text-gray-300">
+                Enter ticket details for AI-powered classification
               </p>
             </div>
             <TicketForm onSubmit={handleSubmit} isLoading={isLoading} />
           </div>
 
           {/* Right Column - Results */}
-          <div className="space-y-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <div className="space-y-3">
-              <h2 className="text-2xl font-bold text-white">Classification Results</h2>
-              <p className="text-white/80 text-lg leading-relaxed">
-                AI analysis and recommended actions will appear here
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-semibold text-white">Classification Results</h2>
+              <p className="text-gray-300">
+                AI analysis and recommended actions
               </p>
             </div>
             {result ? (
               <ClassificationResult result={result} />
             ) : (
-              <div className="h-[400px] rounded-2xl border-2 border-dashed border-white/20 flex items-center justify-center bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-md hover:border-white/30 transition-all duration-300">
-                <div className="text-center space-y-4 text-white/60 p-8">
-                  <div className="relative">
-                    <Sparkles className="h-16 w-16 mx-auto opacity-20 animate-pulse" />
-                    <div className="absolute inset-0 h-16 w-16 mx-auto blur-xl bg-white/20 animate-pulse"></div>
+              <div className="min-h-[400px] rounded-2xl border-2 border-dashed border-purple-500/30 flex items-center justify-center bg-slate-800/50 backdrop-blur-sm hover:border-purple-400/50 transition-all duration-300">
+                <div className="text-center space-y-3 p-8">
+                  <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center border border-purple-400/30">
+                    <Sparkles className="h-8 w-8 text-purple-300" />
                   </div>
-                  <p className="font-bold text-white/90 text-lg">No classification yet</p>
-                  <p className="text-sm text-white/70">Submit a ticket to see AI-powered results</p>
+                  <p className="font-semibold text-white">No classification yet</p>
+                  <p className="text-sm text-gray-400">Submit a ticket to see results</p>
                 </div>
               </div>
             )}
@@ -143,20 +134,20 @@ const Index = () => {
         </div>
 
         {/* Developer Mode */}
-        <div className="mt-12 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+        <div className="mt-8 sm:mt-12">
           <button
             onClick={() => setDevMode(!devMode)}
-            className="flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-4 text-sm font-medium"
+            className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors mb-4 text-sm font-medium"
           >
             <span className="text-lg">{devMode ? '▼' : '▶'}</span>
             Developer Mode (JSON Test)
           </button>
           
           {devMode && (
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 space-y-4">
+            <div className="p-6 rounded-2xl bg-slate-800/50 backdrop-blur-sm border border-purple-500/30 shadow-lg space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-white font-bold text-sm">Paste JSON Request:</label>
+                  <label className="text-white font-semibold text-sm">Paste JSON Request:</label>
                   <button
                     onClick={() => {
                       setJsonInput('');
@@ -164,7 +155,7 @@ const Index = () => {
                       setResult(null);
                       toast.success('Cleared!');
                     }}
-                    className="text-xs text-white/60 hover:text-white transition-colors flex items-center gap-1"
+                    className="text-xs text-gray-400 hover:text-white transition-colors flex items-center gap-1"
                   >
                     <span>🔄</span> Clear
                   </button>
@@ -173,7 +164,7 @@ const Index = () => {
                   value={jsonInput}
                   onChange={(e) => setJsonInput(e.target.value)}
                   placeholder={`{\n  "ticket": {\n    "channel": "email",\n    "severity": "high",\n    "summary": "API error..."\n  }\n}`}
-                  className="w-full h-40 p-4 rounded-lg bg-black/20 text-white border border-white/20 font-mono text-sm resize-none focus:outline-none focus:border-white/40 transition-colors"
+                  className="w-full h-40 p-4 rounded-lg bg-slate-900/80 text-white border border-purple-500/30 placeholder:text-gray-500 font-mono text-sm resize-none focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
                 />
               </div>
               
@@ -181,7 +172,7 @@ const Index = () => {
                 <button
                   onClick={handleJsonSubmit}
                   disabled={!jsonInput || isLoading}
-                  className="px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold rounded-lg hover:shadow-lg transition-all disabled:opacity-50"
+                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium rounded-lg hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? 'Testing...' : 'Test Classification'}
                 </button>
@@ -191,7 +182,7 @@ const Index = () => {
                     setJsonResponse('');
                     setResult(null);
                   }}
-                  className="px-6 py-2 bg-white/10 text-white font-bold rounded-lg hover:bg-white/20 transition-all"
+                  className="px-6 py-2 bg-slate-700 text-gray-200 font-medium rounded-lg hover:bg-slate-600 transition-all"
                 >
                   Reset
                 </button>
@@ -199,15 +190,15 @@ const Index = () => {
               
               {jsonResponse && (
                 <div className="space-y-2">
-                  <label className="text-white font-bold text-sm">Response:</label>
-                  <pre className="p-4 rounded-lg bg-black/30 text-green-400 border border-white/20 font-mono text-sm overflow-auto max-h-60">
+                  <label className="text-white font-semibold text-sm">Response:</label>
+                  <pre className="p-4 rounded-lg bg-black/50 text-green-400 border border-purple-500/30 font-mono text-sm overflow-auto max-h-60">
                     {jsonResponse}
                   </pre>
                 </div>
               )}
               
-              <div className="pt-4 border-t border-white/10 space-y-2">
-                <p className="text-white/70 text-xs font-bold">Example JSON:</p>
+              <div className="pt-4 border-t border-purple-500/20 space-y-2">
+                <p className="text-gray-300 text-xs font-medium">Example JSON:</p>
                 <button
                   onClick={() => setJsonInput(`{
   "ticket": {
@@ -216,11 +207,11 @@ const Index = () => {
     "summary": "Payment API returning 500 errors for all transactions over $10,000. Database timeout after 30 seconds. Started after yesterday's deployment."
   }
 }`)}
-                  className="text-xs text-white/60 hover:text-white underline"
+                  className="text-xs text-purple-400 hover:text-purple-300 underline"
                 >
                   Load Technical Issue Example
                 </button>
-                <span className="text-white/40 mx-2">|</span>
+                <span className="text-gray-600 mx-2">|</span>
                 <button
                   onClick={() => setJsonInput(`{
   "ticket": {
@@ -229,7 +220,7 @@ const Index = () => {
     "summary": "Customer claims unauthorized transaction of $5,000. Requesting immediate reversal and investigation. Account shows transaction from known device but customer denies."
   }
 }`)}
-                  className="text-xs text-white/60 hover:text-white underline"
+                  className="text-xs text-purple-400 hover:text-purple-300 underline"
                 >
                   Load Customer Issue Example
                 </button>
